@@ -91,8 +91,8 @@ int main() {
                             printf("\n");
                             inspect=kitchen();
                             if(inspect==2) {
-                                if(strstr(p->cluesFound,"Laddle")== NULL) {
-                                    strcat(p->cluesFound," Laddle ");
+                                if(strstr(p->cluesFound,"Ladle")== NULL) {
+                                    strcat(p->cluesFound," Ladle ");
                                     printf("Found clue: %s\n",p->cluesFound);
                                 }
                                 else{
