@@ -2,14 +2,14 @@
 #define HEADER_H
 
 typedef struct{
-    char name[50],answer[6],cluesFound[15];
+    char name[50],answer[6],cluesFound[50],ending[50];
     int lives;
-    int rulesBroken;
     int bathroomKey;
 
 }Player;
 
 extern Player *p;
+
 
 typedef enum {
     KITCHEN = 1,
@@ -21,8 +21,10 @@ typedef enum {
 
 }Room;
 
-
+int choices(const char *input);
 int startGame();
+void viewResults();
+void saveResult();
 int survivalRules();
 int displayRooms();
 int isgameOver(Player *p);
@@ -33,9 +35,9 @@ void displayMenu();
 int kitchen();
 int bathroom();
 int bedroom();
-void basement();
+int basement();
 int garage();
-void secretRoom();
+int secretRoom();
 void riddle();
 int ghost();
 void typewriter(char text[]);
