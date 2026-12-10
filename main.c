@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "header.h"
-#include <windows.h>
+#include <unistd.h>
 
 Player *p;
 
