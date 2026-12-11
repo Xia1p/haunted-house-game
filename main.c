@@ -150,7 +150,8 @@ int main() {
                             do{
 
                                 inspect=bathroom();
-
+                                if (p->ending[0] != '\0')
+                                    break;
                                 if(inspect==1) {
                                     if(strstr(p->cluesFound,"Coin")==NULL) {
                                         strcat(p->cluesFound," Coin ");
@@ -184,7 +185,12 @@ int main() {
                                 basement();
                                 break;
                             } else {
-                                printf("Wrong answer!\nType y to try again or x to exit...  ");;
+                                p->lives--;
+                                displayStatus(p);
+                                printf("Wrong answer!\nType y to try again or x to exit...  ");
+                                if(isgameOver(p)){
+                                break;
+                                }
                                 scanf(" %c",&subChoice);
                             }
                             }while(subChoice=='y');

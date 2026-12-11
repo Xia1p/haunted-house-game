@@ -1,19 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "header.h"
-#include <windows.h>
+#include <unistd.h>
 void typewriter(char text[]){
 
     for(int i=0;text[i]!=0;i++){
         printf("%c",text[i]);
         fflush(stdout);
-        Sleep(50);
+        usleep(50000);
     }
 }
 
 void lineEffect(char text[],int delay) {
     printf("%s",text);
-    Sleep(delay);
+    usleep(delay);
 }
 void displayMenu() {
     int choice;
@@ -31,12 +31,16 @@ int isgameOver(Player *p) {
         printf("\n\tGAME OVER!");
         return 1;
     }
+    if(p->ending[0] != '\0') {
+        printf("\n");
+    }
     return 0;
 }
 int startGame(){
     int choice;
     typewriter("You have been invited to spend one night inside a mysterious mansion.\nSurvive until morning and claim the grand prize of:\n\n\t\tPHP 1,000,000\n");
-    lineEffect("\nBut remember...",4000);
+    lineEffect("\nBut remember.",4000);
+    typewriter("..");
     lineEffect("\nNot everyone who enters gets out.",4000);
     printf("\n\n[1] Continue\n[0] Return to Main Menu\n");
     choice = choices("\nChoice: ");
